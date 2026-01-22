@@ -1,0 +1,7 @@
+msgparse/ole
+.vscode
+tests/*.msg
+tests/*.eml
+*.xlsx
+email-dump
+email-dump.exe
