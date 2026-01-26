@@ -91,7 +91,7 @@ func processDocEntries(doc *mscfb.Reader, msg *Message, verbose bool) {
 			}
 		} else if strings.Contains(entry.Name, propertyStreamPrefix) {
 			// for other properties
-			prop, err := extractEntryProperty(entry)
+			prop, err := extractEntryProperty(entry, verbose)
 
 			if err != nil {
 				// print them if verbose
@@ -106,20 +106,22 @@ func processDocEntries(doc *mscfb.Reader, msg *Message, verbose bool) {
 				}
 			}
 		} else {
-			log.Printf("\tUnknown entry type: %q", entry.Name)
+			if verbose {
+				log.Printf("\tSkipping unknown entry type: %q", entry.Name)
+			}
 		}
 	}
 }
 
 // extractEntryProperty extracts the property type, encoding and data from an entry
-func extractEntryProperty(entry *mscfb.File) (*EntryProperty, error) {
+func extractEntryProperty(entry *mscfb.File, verbose bool) (*EntryProperty, error) {
 	properties, err := determineEntryProperties(entry)
 
 	if err != nil {
 		return nil, err
 	}
 
-	data, err := decodeDataFromProperty(entry, *properties)
+	data, err := decodeDataFromProperty(entry, *properties, verbose)
 
 	if err != nil {
 		return nil, err
@@ -136,7 +138,7 @@ func extractEntryProperty(entry *mscfb.File) (*EntryProperty, error) {
 }
 
 // decodeDataFromProperty decodes the data from an entry based on its type and encoding
-func decodeDataFromProperty(entry *mscfb.File, info EntryProperty) (interface{}, error) {
+func decodeDataFromProperty(entry *mscfb.File, info EntryProperty, verbose bool) (interface{}, error) {
 
 	if info.PropertyType == "" {
 		return nil, fmt.Errorf("empty property type")
@@ -177,9 +179,13 @@ func decodeDataFromProperty(entry *mscfb.File, info EntryProperty) (interface{},
 		typeName, err := GetEncodingName(info.Encoding)
 
 		if err == nil {
-			log.Printf("\tFound unknown field of type %s, ID: 0x%s\n", typeName, info.PropertyType)
+			if verbose {
+				log.Printf("\tSkipping unknown field of known type %s, ID: 0x%s\n", typeName, info.PropertyType)
+			}
 		} else {
-			log.Printf("\tFound unknown field of unknown type %s, ID: 0x%s\n", info.Encoding, info.PropertyType)
+			if verbose {
+				log.Printf("\tFound unknown field of unknown type %s, ID: 0x%s\n", info.Encoding, info.PropertyType)
+			}
 		}
 
 		rawBytes := make([]byte, entry.Size)

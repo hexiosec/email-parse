@@ -203,9 +203,11 @@ func GetPropertyName(intID int64) string {
 		//  0x8000 – 0xfffe | Named properties (defined by clients and occasionally service providers). These properties are identified by name through the IMAPIProp::GetNamesFromIDs and IMAPIProp::GetIDsFromNames methods.
 		
 		//0x800a: "Authentication Results",
+		//0x800f: "SPF Results",
 		//0x8010: "Creation Date Time",
 		0x8015: "Microsoft Information Protection (MSIP) Label",
 		//0x8017: "Address Entry Display Table",
+		//0x802B: "DMARC Results",
 		//0x8034: "Creation Date Time 2",
 
 		//  0xffff | Special error value PROP_ID_INVALID (reserved by MAPI)

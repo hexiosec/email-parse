@@ -6,6 +6,7 @@ import (
 	"github.com/xuri/excelize/v2"
 )
 
+// createSpreadsheet initializes a new Excel spreadsheet
 func createSpreadsheet() *excelize.File {
 	// setup excel spreadsheet
 	spreadsheet := excelize.NewFile()
@@ -14,6 +15,7 @@ func createSpreadsheet() *excelize.File {
 	return spreadsheet
 }
 
+// saveSpreadsheet saves the Excel spreadsheet to the given filename
 func saveSpreadsheet(spreadsheet *excelize.File, filename string) {
 	// get rid of the default first sheet
 	spreadsheet.DeleteSheet("Sheet1")
@@ -26,6 +28,7 @@ func saveSpreadsheet(spreadsheet *excelize.File, filename string) {
 	log.Printf("Results output to %s\n", filename)
 }
 
+// getNewPageWriter creates a new sheet with headings and returns its stream writer
 func getNewPageWriter(spreadsheet *excelize.File, sheetname string, headings []string) *excelize.StreamWriter {
 	// create sheet
 	spreadsheet.NewSheet(sheetname)

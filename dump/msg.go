@@ -15,10 +15,13 @@ const (
 	binaryEncoding = "Binary"
 )
 
+// dumpMsgProperties dumps the .msg properties to an Excel file
 func dumpMsgProperties(email *msgparse.Message) {
 	// open CSV output file
 	filename := fmt.Sprintf("%s_msg_dump.xlsx", time.Now().Format(timestampFormat))
 	spreadsheet := createSpreadsheet()
+
+	log.Println("Writing to spreadsheet")
 
 	// write props
 	writeKnownFieldsSheet(spreadsheet, email.Properties, "Known Fields")
@@ -28,6 +31,7 @@ func dumpMsgProperties(email *msgparse.Message) {
 	saveSpreadsheet(spreadsheet, filename)
 }
 
+// writeKnownFieldsSheet writes known fields to the first sheet
 func writeKnownFieldsSheet(spreadsheet *excelize.File, properties map[string]string, sheetName string) {
 	streamWriter := getNewPageWriter(spreadsheet, sheetName, []string{"Field Name", "Value"})
 	rowID := 1
@@ -48,10 +52,11 @@ func writeKnownFieldsSheet(spreadsheet *excelize.File, properties map[string]str
 	if err := streamWriter.Flush(); err != nil {
 		log.Fatalf("Failed to flush StreamWriter after writing data: %s", err.Error())
 	} else {
-		log.Printf("Wrote %d rows of data to sheet %q.\n", rowID, sheetName)
+		log.Printf("\tWrote %d rows of data to sheet %q.\n", rowID, sheetName)
 	}
 }
 
+// writeUnknownFieldsSheet writes unknown fields to the second sheet
 func writeUnknownFieldsSheet(spreadsheet *excelize.File, properties map[int64]msgparse.UnknownProperty, sheetName string) {
 	streamWriter := getNewPageWriter(spreadsheet, sheetName, []string{"Type", "Encoding", "Value"})
 	rowID := 1
@@ -93,6 +98,6 @@ func writeUnknownFieldsSheet(spreadsheet *excelize.File, properties map[int64]ms
 	if err := streamWriter.Flush(); err != nil {
 		log.Fatalf("Failed to flush StreamWriter after writing data: %s", err.Error())
 	} else {
-		log.Printf("Wrote %d rows of data to sheet %q.\n", rowID, sheetName)
+		log.Printf("\tWrote %d rows of data to sheet %q.\n", rowID, sheetName)
 	}
 }

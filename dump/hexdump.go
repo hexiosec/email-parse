@@ -1,5 +1,6 @@
 package main
 
+// viewString returns a printable version of a byte slice
 func viewString(b []byte) string {
 	r := []rune(string(b))
 
