@@ -58,7 +58,7 @@ type UnknownProperty struct {
 type Attachment struct {
 	Bytes            []byte
 	OtherData        []byte
-	Size             int
+	Size             int64
 	Filename         string
 	LongFilename     string
 	MimeTag          string

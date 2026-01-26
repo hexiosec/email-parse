@@ -59,6 +59,7 @@ func addEntryToAttachment(entry *mscfb.File, attachment *Attachment) error {
 	case attachmentFolder:
 		// don't care here
 	case attachmentData:
+		attachment.Size = entry.Size
 		bytes := make([]byte, entry.Size)
 		read, err := entry.Read(bytes)
 
@@ -113,7 +114,7 @@ func DumpBinaryAttachment(attachment Attachment) {
 
 	if written != len(attachment.Bytes) {
 		log.Printf("Only wrote %d bytes, not full amount of  %d", written, len(attachment.Bytes))
-	} else if written != attachment.Size {
+	} else if int64(written) != attachment.Size {
 		log.Printf("Only wrote %d bytes, not expected size of %d", written, attachment.Size)
 	} else if err != nil {
 		log.Fatalf(err.Error())
