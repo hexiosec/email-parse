@@ -11,6 +11,7 @@ import (
 	"github.com/xuri/excelize/v2"
 )
 
+// dumpEmlProperties dumps the properties of an EML file to an Excel spreadsheet
 func dumpEmlProperties(email *emlparse.Eml) {
 	// open CSV output file
 	filename := fmt.Sprintf("%s_eml_dump.xlsx", time.Now().Format(timestampFormat))
@@ -22,6 +23,7 @@ func dumpEmlProperties(email *emlparse.Eml) {
 	saveSpreadsheet(spreadsheet, filename)
 }
 
+// writeHeaders writes the email headers to a spreadsheet
 func writeHeaders(spreadsheet *excelize.File, header mail.Header) {
 	sheetName := "Headers"
 	streamWriter := getNewPageWriter(spreadsheet, sheetName, []string{"Field", "Value"})

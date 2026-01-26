@@ -10,6 +10,7 @@ import (
 	"github.com/richardlehane/mscfb"
 )
 
+// ReadMsgFile reads and parses a .msg file from the given file path
 func ReadMsgFile(filePath string, verbose bool) (*Message, error) {
 
 	// open the file
@@ -110,6 +111,7 @@ func processDocEntries(doc *mscfb.Reader, msg *Message, verbose bool) {
 	}
 }
 
+// extractEntryProperty extracts the property type, encoding and data from an entry
 func extractEntryProperty(entry *mscfb.File) (*EntryProperty, error) {
 	properties, err := determineEntryProperties(entry)
 
@@ -133,6 +135,7 @@ func extractEntryProperty(entry *mscfb.File) (*EntryProperty, error) {
 	return &messageProperty, nil
 }
 
+// decodeDataFromProperty decodes the data from an entry based on its type and encoding
 func decodeDataFromProperty(entry *mscfb.File, info EntryProperty) (interface{}, error) {
 
 	if info.PropertyType == "" {
@@ -185,6 +188,7 @@ func decodeDataFromProperty(entry *mscfb.File, info EntryProperty) (interface{},
 	}
 }
 
+// determineEntryProperties extracts the property type and encoding from an entry
 // See https://learn.microsoft.com/en-us/office/client-developer/outlook/mapi/mapi-property-tags
 func determineEntryProperties(entry *mscfb.File) (*EntryProperty, error) {
 	name := entry.Name
@@ -252,6 +256,7 @@ func GetTimeFromString(s string, propertyID int64) (time.Time, error) {
 	return t, fmt.Errorf("error parsing time from property %x %q: %s", propertyID, s, err.Error())
 }
 
+// GetEncodingName returns a human-readable name for a given encoding/type ID
 func GetEncodingName(s string) (string, error) {
 	switch s {
 	case AsciiEncoding:

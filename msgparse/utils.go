@@ -10,6 +10,7 @@ import (
 	"golang.org/x/text/transform"
 )
 
+// decodeUTF16LE decodes a byte slice encoded in UTF-16LE to a UTF-8 string
 func decodeUTF16LE(rawBytes []byte) (string, error) {
 	// Make an transformer that converts MS-Win default to UTF8:
 	win16be := unicode.UTF16(unicode.LittleEndian, unicode.IgnoreBOM)
@@ -28,6 +29,7 @@ func decodeUTF16LE(rawBytes []byte) (string, error) {
 	return string(decoded), nil
 }
 
+// decodeACSII decodes a byte slice encoded in ASCII to a UTF-8 string
 func decodeACSII(rawBytes []byte) (string, error) {
 	read, err := charset.NewReader(bytes.NewReader(rawBytes), "ISO-8859-1")
 

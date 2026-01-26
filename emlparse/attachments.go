@@ -17,6 +17,7 @@ const (
 	NoAttachments = "content type is not multipart"
 )
 
+// extractAllAttachments extracts all attachments from a mail.Message
 func extractAllAttachments(message *mail.Message, bodyString string) ([]msgparse.Attachment, error) {
 	
 	// get the details from teh message header
@@ -106,6 +107,7 @@ func extractAttachmentsFromBoundary(bodyString string, boundary string) ([]msgpa
 	return attachments, nil
 }
 
+// getAttachmentBytes extracts and decodes the attachment bytes from the given lines
 func getAttachmentBytes(lines []string, boundary string) ([]byte, error) {
 	var buf bytes.Buffer
 

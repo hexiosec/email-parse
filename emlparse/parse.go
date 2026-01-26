@@ -17,6 +17,7 @@ type Eml struct {
 	Attachments []msgparse.Attachment
 }
 
+// ReadFromFile reads and parses an .eml file from the given file path
 func ReadFromFile(filePath string) (*Eml, error) {
 	var emlFile Eml
 

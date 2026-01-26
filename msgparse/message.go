@@ -198,7 +198,7 @@ func GetPropertyName(intID int64) string {
 		// 0x6600 – 0x67ff | Non-transmittable properties (defined by a service provider). These properties can be visible or invisible to users.
 		// 0x67f0 – 0x67ff | Secure profile properties. These properties can be hidden and encrypted.
 		// 0x6800 – 0x7bff | Message content properties for custom message classes (defined by creators of those classes)
-		//  0x7c00 – 0x7fff | Non-transmittable properties for custom message classes (defined by creators of those classes)
+		// 0x7c00 – 0x7fff | Non-transmittable properties for custom message classes (defined by creators of those classes)
 
 		//  0x8000 – 0xfffe | Named properties (defined by clients and occasionally service providers). These properties are identified by name through the IMAPIProp::GetNamesFromIDs and IMAPIProp::GetIDsFromNames methods.
 		
@@ -209,7 +209,6 @@ func GetPropertyName(intID int64) string {
 		//0x8034: "Creation Date Time 2",
 
 		//  0xffff | Special error value PROP_ID_INVALID (reserved by MAPI)
-
 	}
 
 	name, known := allProps[intID]
@@ -282,6 +281,7 @@ func (msg *Message) addPropertyToMessage(msgProps EntryProperty, verbose bool) e
 	return nil
 }
 
+// get bytes from interface
 func getInfAsBytes(key interface{}) ([]byte, error) {
 	buf, ok := key.([]byte)
 
