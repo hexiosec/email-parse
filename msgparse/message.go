@@ -34,28 +34,28 @@ func GetPropertyName(intID int64) string {
 		0x0037: "Subject", // https://learn.microsoft.com/en-us/office/client-developer/outlook/mapi/pidtagsubject-canonical-property
 		0x003D: "Subject Prefix",
 		0x003A: "Report Name", // Canonical Property https://learn.microsoft.com/en-us/office/client-developer/outlook/mapi/pidtagreportname-canonical-property
-		0x0040: "Received by name",
-		0x0042: "Sent Representing name", // Canonical Property
-		0x0044: "Received Representing name",
+		0x0040: "Received By Name",
+		0x0042: "Sent Representing Name", // Canonical Property
+		0x0044: "Received Representing Name",
 		0x0045: "Report Entry",
 		0x004D: "Org Author Name",
 		0x004F: "Reply Recipient Entries", // https://learn.microsoft.com/en-us/office/client-developer/outlook/mapi/pidtagreplyrecipiententries-canonical-property
 		0x0050: "Reply Recipient Names",   // https://learn.microsoft.com/en-us/office/client-developer/outlook/mapi/pidtagreplyrecipientnames-canonical-property
 		0x005A: "Org Sender Name",
 		0x0064: "Sent Representing Address Type",
-		0x0065: "Sent Representing email",
+		0x0065: "Sent Representing Email",
 		0x0070: "Topic",
-		0x0075: "Received by address type",
-		0x0076: "Received by email",
-		0x0077: "Representing address type",
-		0x0078: "Representing email",
+		0x0075: "Received by Address Type",
+		0x0076: "Received by Email",
+		0x0077: "Representing Address Type",
+		0x0078: "Representing Email",
 		0x007d: "Message Headers", // https://learn.microsoft.com/en-us/office/client-developer/outlook/mapi/pidtagtransportmessageheaders-canonical-property
 		0x007F: "TNEF Correlation Key", // https://learn.microsoft.com/en-us/office/client-developer/outlook/mapi/pidtagtnefcorrelationkey-canonical-property
 
 		// 0x0c00 – 0x0dff | Recipient properties (defined by MAPI)
-		0x0C1A: "Sender name",    // Canonical Property
+		0x0C1A: "Sender Name",    // Canonical Property
 		0x0C15: "Recipient Type", // Canonical Property: https://learn.microsoft.com/en-us/office/client-developer/outlook/mapi/pidtagrecipienttype-canonical-property
-		0x0C1E: "Sender address type",
+		0x0C1E: "Sender Address Type",
 		0x0C1F: "Sender Email 2",
 
 		// 0x0e00 – 0x0fff | Non-transmittable message properties (defined by MAPI)
@@ -65,31 +65,31 @@ func GetPropertyName(intID int64) string {
 		0x0E05: "Parent Display",
 		0x0E06: "Message Delivery Time", // Canonical Property: https://learn.microsoft.com/en-us/office/client-developer/outlook/mapi/pidtagmessagedeliverytime-canonical-property
 		0x0E1D: "Subject Normalized",
-		0x0E28: "Received account1",
-		0x0E29: "Received account2",
+		0x0E28: "Received Account1",
+		0x0E29: "Received Account2",
 
 		// 0x1000 – 0x2fff | Message content properties (defined by MAPI)
-		0x1000: "Message body",
-		0x1008: "RTF sync body tag",
+		0x1000: "Message Body",
+		0x1008: "RTF Sync Body Tag",
 		0x1009: "Body RTF",
 		0x1013: "Body HTML",
-		0x1015: "BodyContentId",
-		0x1035: "MessageID",
+		0x1015: "Body Content ID",
+		0x1035: "Message ID",
 		0x1046: "Sender Email",
 
 		// 0x3000 - 0x33ff | Common object properties that appear on multiple objects (defined by MAPI)
-		0x3001: "Display name",  // Canonical Property
-		0x3002: "Address type",  // Canonical Property
+		0x3001: "Display Name",  // Canonical Property
+		0x3002: "Address Type",  // Canonical Property
 		0x3003: "Email address", // Canonical Property
-		0x3007: "CreationTime",
+		0x3007: "Creation Time",
 
 		// 0x3400 - 0x35ff | Message store properties (defined by MAPI)
 
 		// 0x3700 – 0x38ff | Attachment properties (defined by MAPI)
-		0x3701: "Attachment data",
-		0x3703: "Attachment file extension",
+		0x3701: "Attachment Data",
+		0x3703: "Attachment File Extension",
 		0x3704: "Attachment Filename",
-		0x3707: "Attachment long filename",
+		0x3707: "Attachment Long Filename",
 		0x370E: "Attachment MIME tag",
 		0x3712: "Attachment ID",
 
@@ -101,66 +101,66 @@ func GetPropertyName(intID int64) string {
 
 		// 0x3a00 – 0x3bff | Messaging user properties (defined by MAPI)
 		0x3A00: "Account",
-		0x3A02: "Callback Phone number",
+		0x3A02: "Callback Phone Number",
 		0x3A05: "Generation",
-		0x3A06: "Given name",
-		0x3A08: "Business phone",
-		0x3A09: "Home phone",
+		0x3A06: "Given Name",
+		0x3A08: "Business Phone",
+		0x3A09: "Home Phone",
 		0x3A0A: "Initials",
 		0x3A0B: "Keyword",
 		0x3A0C: "Language",
 		0x3A0D: "Location",
 		0x3A11: "Surname",
-		0x3A15: "Postal address",
-		0x3A16: "Company name",
+		0x3A15: "Postal Address",
+		0x3A16: "Company Name",
 		0x3A17: "Title",
 		0x3A18: "Department",
-		0x3A19: "Office location",
-		0x3A1A: "Primary phone",
-		0x3A1B: "Business phone2",
-		0x3A1C: "Mobile phone",
-		0x3A1D: "Radio phone number",
-		0x3A1E: "Car phone number",
-		0x3A1F: "Other phone",
-		0x3A20: "Transmit display name",
+		0x3A19: "Office Location",
+		0x3A1A: "Primary Phone",
+		0x3A1B: "Business Phone2",
+		0x3A1C: "Mobile Phone",
+		0x3A1D: "Radio Phone Number",
+		0x3A1E: "Car Phone Number",
+		0x3A1F: "Other Phone",
+		0x3A20: "Transmit Display Name",
 		0x3A21: "Pager",
-		0x3A22: "User certificate",
-		0x3A23: "PrimaryFax",
-		0x3A24: "BusinessFax",
+		0x3A22: "User Certificate",
+		0x3A23: "Primary Fax",
+		0x3A24: "Business Fax",
 		0x3A25: "Home Fax",
 		0x3A26: "Country",
 		0x3A27: "Locality",
 		0x3A28: "State Or Province",
-		0x3A29: "Street address",
-		0x3A2A: "PostalCode",
-		0x3A2B: "PostOfficeBox",
+		0x3A29: "Street Address",
+		0x3A2A: "Postal Code",
+		0x3A2B: "Post Office Box",
 		0x3A2C: "Telex",
 		0x3A2D: "ISDN",
-		0x3A2E: "Assistant phone",
+		0x3A2E: "Assistant Phone",
 		0x3A2F: "Home phone 2",
 		0x3A40: "Sender Rich Info", // https://learn.microsoft.com/en-us/office/client-developer/outlook/mapi/pidtagsendrichinfo-canonical-property
-		0x3A44: "Middle name",
-		0x3A45: "Display name prefix",
+		0x3A44: "Middle Name",
+		0x3A45: "Display Name Prefix",
 		0x3A46: "Profession",
-		0x3A48: "Spouse name",
-		0x3A4B: "TTY TTD radio phone",
-		0x3A4C: "FTP site",
-		0x3A4E: "Manager name",
+		0x3A48: "Spouse Name",
+		0x3A4B: "TTY TTD Radio Phone",
+		0x3A4C: "FTP Site",
+		0x3A4E: "Manager Name",
 		0x3A4F: "Nickname",
-		0x3A51: "Business homepage",
-		0x3A57: "Company main phone",
-		0x3A58: "Children's names",
+		0x3A51: "Business Homepage",
+		0x3A57: "Company Main Phone",
+		0x3A58: "Children's Names",
 		0x3A59: "Home City",
 		0x3A5A: "Home Country",
 		0x3A5B: "Home Postal Code",
 		0x3A5C: "Home State Or Province",
 		0x3A5D: "Home Street",
-		0x3A5F: "Other address city",
-		0x3A60: "Other address country",
-		0x3A61: "Other address post code",
-		0x3A62: "Other address province",
-		0x3A63: "Other address street",
-		0x3A64: "Other address PO Box",
+		0x3A5F: "Other Address City",
+		0x3A60: "Other Address Country",
+		0x3A61: "Other Address Post Code",
+		0x3A62: "Other Address Province",
+		0x3A63: "Other Address Street",
+		0x3A64: "Other Address PO Box",
 
 		// 0x3c00 – 0x3cff | Distribution list properties (defined by MAPI)
 		// 0x3d00 – 0x3dff | Profile properties (defined by MAPI)
