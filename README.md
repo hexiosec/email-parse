@@ -1,5 +1,5 @@
 # Overview
-Golang module to parse email files of both `.msg` (Windows Outlook OLE format) and `.eml` (MacOS Outlook text/MIME) types.
+Golang module to parse email files of both `.msg` (Windows Outlook OLE format) and `.eml` (MacOS Outlook text/MIME) types. Read more on [our blog](https://hexiosec.com/blog/parsing-email-files-in-go/).
 
 I've almost entirely rewritten [this GitHub module](https://github.com/oucema001/OutlookMessageParser-go) as [msgparse](./msgparse/), initially to be able to get attachments from msg files but then to get all the email fields out reliably. The repo hasn't been touched in seven years so I figure a PR is pointless, plus it's GPL3.
 
@@ -29,7 +29,7 @@ All 58 Decoded but Unknown Fields:
   0x801e  LO4GBR01FT019.eop-gbr01.prod.protection.outlook.com
 ```
 
-We're still collecting standard mappings to improve parsing.
+We're still collecting standard mappings to improve parsing - they are all kept in [this Go struct](https://github.com/hexiosec/email-parse/blob/d52c10118d775402048f384d7ab11d1f483f8917/msgparse/message.go#L30).
 
 You can get the headers and body out using:
 
@@ -49,7 +49,7 @@ Or you can request a specific header by name (as defined in the big map in [mess
 value := email.Header.Get("Return-Path")
 ```
 
-Any attachments are available as a slice using `msg.Attachments`, as a byte slice.
+Any attachments are available as a byte slice using `msg.Attachments`.
 
 ### EML Files
 See the example file in [tests](./tests/Defender.eml).
